@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <meta name="description" content="Conferencing Tokens encode a participant’s motion into a shared stream for video reconstruction and language-based meeting analysis.">
+  <title>Conferencing Tokens · Project page</title>
+  <style>
+    :root { color-scheme: light; --ink: #172635; --muted: #4f606e; --accent: #225fc0; --line: #d7e0e2; --paper: #fcfcfa; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 "Inter", system-ui, sans-serif; }
+    .wrap { max-width: 71rem; padding: 0 clamp(1.1rem,5vw,4.75rem); margin: 0 auto; }
+    a { color: var(--accent); text-underline-offset: .23em; }
+    a:focus-visible { outline: .16rem solid var(--accent); outline-offset: .25rem; }
+    nav { display: flex; align-items: center; gap: 1.6rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+    nav a { font-size: .9rem; text-decoration: none; }
+    nav a:hover, .figure-link:hover { text-decoration: underline; }
+    nav .name { font-weight: 700; margin-right: auto; color: var(--ink); }
+    .mark { display: inline-flex; gap: 2px; vertical-align: middle; margin-right: .45rem; }
+    .mark i { display: block; width: .32rem; height: 1rem; border-radius: .12rem; background: #21579e; }
+    .mark i:nth-child(2) { height: .72rem; background: #487fbb; } .mark i:last-child { height: .48rem; background: #68a397; }
+    header { padding: clamp(2.8rem,7vw,5.6rem) 0 2.5rem; }
+    h1 { margin: 0; font: 600 clamp(2.8rem,8.8vw,6rem)/1.02 "Baskervville", Georgia, serif; letter-spacing: -.055em; }
+    h1 small { display: block; margin: 1rem 0 1.7rem; max-width: 39rem; font: 500 clamp(1.25rem,3.1vw,2.1rem)/1.22 "Inter",system-ui,sans-serif; letter-spacing: -.03em; }
+    .authors { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; font-weight: 550; }
+    sup { color: var(--accent); font-size: .67em; }
+    .affiliations { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
+    section { border-top: 1px solid var(--line); padding: 2.25rem 0; }
+    h2 { margin: 0 0 .8rem; font: 600 clamp(1.55rem,3vw,2.25rem)/1.15 "Baskervville",Georgia,serif; letter-spacing: -.035em; }
+    .lead { max-width: 50rem; margin: 0; font-size: clamp(1.05rem,2.2vw,1.22rem); }
+    figure { margin: 1.7rem 0 0; }
+    .plate { display: block; overflow: hidden; background: white; padding: clamp(.3rem,1.7vw,1.15rem); border: 1px solid var(--line); border-radius: .6rem; }
+    .plate img { width: 100%; height: auto; display: block; }
+    figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1.5rem; font-size: .88rem; color: var(--muted); margin-top: .6rem; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin: 1.4rem 0 1rem; }
+    .stat { border-left: .18rem solid #59849a; padding-left: 1rem; }
+    .stat strong { font: 600 clamp(1.65rem,4vw,2.45rem)/1.15 "Baskervville",Georgia,serif; color: #204f7c; }
+    .stat p { font-size: .94rem; margin: .5rem 0 0; color: var(--muted); }
+    @media(max-width: 42rem) { .stats { grid-template-columns: 1fr; gap: 1.1rem; } nav { gap: .8rem; } }
+    @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body id="top">
+  <div class="wrap">
+    <nav aria-label="Page navigation"><a class="name" href="#top"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Conferencing Tokens</a><a href="#overview">Overview</a><a href="#results">Results</a></nav>
+    <main>
+      <header>
+        <h1>Conferencing Tokens<small>Learning Compact Human Representations for Video Communication</small></h1>
+        <p class="authors"><span>Jun Xu<sup>1</sup></span><span>Sujing Li<sup>1</sup></span><span>Zhengxue Cheng<sup>1</sup></span><span>Ronghua Wu<sup>2</sup></span><span>Qunshan Gu<sup>2</sup></span><span>Li Song<sup>1</sup></span></p>
+        <p class="affiliations"><sup>1</sup> Shanghai Jiao Tong University &nbsp;&nbsp; <sup>2</sup> Ant Group</p>
+      </header>
+      <section id="overview">
+        <h2>Overview</h2>
+        <p class="lead">Can the same stream carry a participant’s motion to a viewer and to a meeting assistant? We learn to encode head motion and facial expression under a bitrate constraint. At the receiver, a renderer combines the decoded motion with a person-specific appearance model. A language model reads the same motion directly, using one input position per frame.</p>
+        <figure>
+          <a class="plate" href="overview.webp" aria-label="Open the full-size research figure"><img src="overview.webp" width="2021" height="1237" alt="A conventional codec reconstructs pixels before visual language analysis. Conferencing Tokens send decoded human motion to both a renderer and a language model. Plots compare reconstruction, meeting-state accuracy and visual input size."></a>
+          <figcaption><span>Pixel-based conferencing and the shared-token approach.</span><a class="figure-link" href="overview.webp">View full-size figure</a></figcaption>
+        </figure>
+      </section>
+      <section id="results">
+        <h2>Results</h2>
+        <div class="stats">
+          <div class="stat"><strong>+0.53 dB</strong><p>Mean BD-PSNR gain over the facial-parameter conferencing baseline on eight reconstruction sequences.</p></div>
+          <div class="stat"><strong>59.25%</strong><p>Meeting-state prediction accuracy at 6.30 kbps on 589 clips, with the transcript provided.</p></div>
+          <div class="stat"><strong>125 positions</strong><p>Visual input to the language model for a five-second clip, compared with 9,072 positions for dense RGB.</p></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
